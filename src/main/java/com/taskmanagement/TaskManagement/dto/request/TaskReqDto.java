@@ -22,7 +22,7 @@ public record TaskReqDto(
         String description,
 
         @NotNull(message = "Due date is mandatory")
-        @FutureOrPresent(message = "Due date must be today or a future date")
+
         LocalDate dueDate,
 
         @NotNull(message = "Priority is mandatory")
