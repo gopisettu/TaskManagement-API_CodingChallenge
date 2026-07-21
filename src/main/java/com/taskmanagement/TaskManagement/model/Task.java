@@ -32,6 +32,8 @@ public class Task {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Status status;
+    @Column(name = "is_active", nullable = false)
+    private Boolean active = true;
     @ManyToOne
     @JoinColumn(name="user_id",nullable = false)
     private User user;

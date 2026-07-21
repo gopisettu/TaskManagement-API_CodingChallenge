@@ -34,4 +34,8 @@ public class TaskController {
     public void updateTask(@PathVariable String username,@RequestParam Long idTask,@RequestBody TaskUpdateDto taskUpdateDto){
         taskService.updateTask(username,idTask,taskUpdateDto);
     }
+    @DeleteMapping("/softDelete-taskById/{username}")
+    public void softDelete(@PathVariable String username,@RequestParam Long idTask){
+        taskService.softDelete(username,idTask);
+    }
 }

@@ -58,4 +58,12 @@ public class TaskService {
          taskRepository.save(task);
 
     }
+
+    public void softDelete(String username, Long idTask) {
+        User user=userRepository.findByUserUsername(username)
+                .orElseThrow(()->new ResourceNotFoundException("User name not found"));
+        Task task=taskRepository.findById(idTask).orElseThrow(()->new ResourceNotFoundException("Task Id not found"));
+     task.setActive(false);
+     taskRepository.save(task);
+    }
 }
