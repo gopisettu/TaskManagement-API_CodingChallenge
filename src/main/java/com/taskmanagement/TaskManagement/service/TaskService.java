@@ -39,4 +39,12 @@ public class TaskService {
         Pageable pageable=PageRequest.of(page,size);
         return  taskRepository.getAllTask(pageable);
     }
+
+    public TaskResDto getAllTaskById(String username, Long idTask) {
+        User user=userRepository.findByUserUsername(username)
+                .orElseThrow(()->new ResourceNotFoundException("User name not found"));
+
+        return taskRepository.getAllTaskById(idTask)
+                .orElseThrow(()->new RuntimeException("Task id Not found"));
+    }
 }

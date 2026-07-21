@@ -25,4 +25,8 @@ public class TaskController {
                                    @RequestParam(required = false,defaultValue = "3") Integer size){
         return taskService.getAllTask(username,page,size);
     }
+    @GetMapping("/getById-task/{username}")
+    public TaskResDto getAllTaskById(@PathVariable String username,@RequestParam Long idTask){
+        return  taskService.getAllTaskById(username,idTask);
+    }
 }
