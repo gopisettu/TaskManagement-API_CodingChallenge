@@ -1,6 +1,7 @@
 package com.taskmanagement.TaskManagement.service;
 
 import com.taskmanagement.TaskManagement.dto.request.TaskReqDto;
+import com.taskmanagement.TaskManagement.dto.request.TaskUpdateDto;
 import com.taskmanagement.TaskManagement.dto.response.TaskResDto;
 import com.taskmanagement.TaskManagement.exception.ResourceNotFoundException;
 import com.taskmanagement.TaskManagement.mapper.dtoToentity.TaskMapper;
@@ -46,5 +47,15 @@ public class TaskService {
 
         return taskRepository.getAllTaskById(idTask)
                 .orElseThrow(()->new RuntimeException("Task id Not found"));
+    }
+
+    public void updateTask(String username, Long idTask, TaskUpdateDto taskUpdateDto) {
+        User user=userRepository.findByUserUsername(username)
+                .orElseThrow(()->new ResourceNotFoundException("User name not found"));
+        Task task=taskRepository.findById(idTask).orElseThrow(()->new ResourceNotFoundException("Task Id not found"));
+         task.setTitle(taskUpdateDto.title());
+         task.setDescription(taskUpdateDto.description());
+         taskRepository.save(task);
+
     }
 }

@@ -1,6 +1,7 @@
 package com.taskmanagement.TaskManagement.controller;
 
 import com.taskmanagement.TaskManagement.dto.request.TaskReqDto;
+import com.taskmanagement.TaskManagement.dto.request.TaskUpdateDto;
 import com.taskmanagement.TaskManagement.dto.response.TaskResDto;
 import com.taskmanagement.TaskManagement.exception.ResourceNotFoundException;
 import com.taskmanagement.TaskManagement.model.User;
@@ -28,5 +29,9 @@ public class TaskController {
     @GetMapping("/getById-task/{username}")
     public TaskResDto getAllTaskById(@PathVariable String username,@RequestParam Long idTask){
         return  taskService.getAllTaskById(username,idTask);
+    }
+    @PutMapping("/updateTask-byId/{username}")
+    public void updateTask(@PathVariable String username,@RequestParam Long idTask,@RequestBody TaskUpdateDto taskUpdateDto){
+        taskService.updateTask(username,idTask,taskUpdateDto);
     }
 }
