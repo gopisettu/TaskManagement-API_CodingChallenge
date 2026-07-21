@@ -10,6 +10,7 @@ import com.taskmanagement.TaskManagement.model.User;
 import com.taskmanagement.TaskManagement.repository.TaskRepository;
 import com.taskmanagement.TaskManagement.repository.UserRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -34,11 +35,17 @@ public class TaskService {
     }
 
 
-    public List<TaskResDto> getAllTask(String username, Integer page, Integer size) {
+    public List<TaskResDto> getAllTask(String username,Integer page, Integer size) {
         User user=userRepository.findByUserUsername(username)
                 .orElseThrow(()->new ResourceNotFoundException("User name not found"));
-        Pageable pageable=PageRequest.of(page,size);
-        return  taskRepository.getAllTask(pageable);
+        Pageable pageable = PageRequest.of(page, size);
+
+        Page<Task> taskPage = taskRepository.getAllTask(pageable);
+
+        return taskPage.getContent()
+                .stream()
+                .map(taskMapper::toTaskResDto)
+                .toList();
     }
 
     public TaskResDto getAllTaskById(String username, Long idTask) {

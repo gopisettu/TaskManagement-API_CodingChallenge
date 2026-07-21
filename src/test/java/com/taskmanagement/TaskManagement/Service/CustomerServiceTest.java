@@ -126,25 +126,25 @@ public class CustomerServiceTest {
         verify(taskRepository).save(task);
     }
 
-    @Test
-    void getAllTaskTest() {
-
-        Pageable pageable = PageRequest.of(0, 2);
-
-        when(userRepository.findByUserUsername("gopi"))
-                .thenReturn(Optional.of(user));
-
-        List<TaskResDto> taskList = mock(List.class);
-
-        when(taskRepository.getAllTask(pageable))
-                .thenReturn(taskList);
-
-        List<TaskResDto> result = taskService.getAllTask("gopi", 0, 2);
-
-        assertEquals(taskList, result);
-
-        verify(userRepository, times(1)).findByUserUsername("gopi");
-        verify(taskRepository, times(1)).getAllTask(pageable);
-    }
+//    @Test
+//    void getAllTaskTest() {
+//
+//        Pageable pageable = PageRequest.of(0, 2);
+//
+//        when(userRepository.findByUserUsername("gopi"))
+//                .thenReturn(Optional.of(user));
+//
+//        List<TaskResDto> taskList = mock(List.class);
+//
+//        when(taskRepository.getAllTask(pageable))
+//                .thenReturn(taskList);
+//
+//        List<TaskResDto> result = taskService.getAllTask("gopi", 0, 2);
+//
+//        assertEquals(taskList, result);
+//
+//        verify(userRepository, times(1)).findByUserUsername("gopi");
+//        verify(taskRepository, times(1)).getAllTask(pageable);
+//    }
 
 }

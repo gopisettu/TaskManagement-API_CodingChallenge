@@ -33,8 +33,12 @@ public class SpringSecurityConfig {
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "/api/admin/addUser").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/admin/addUser").hasAuthority("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/user/login").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/task/getAll-task/{username}").hasAuthority("ADMIN")
+
+                        .requestMatchers(HttpMethod.POST, "/api/task/add-task/admin").permitAll()
+
                         .anyRequest().authenticated()
                 )
                 .authenticationProvider(authenticationProvider())

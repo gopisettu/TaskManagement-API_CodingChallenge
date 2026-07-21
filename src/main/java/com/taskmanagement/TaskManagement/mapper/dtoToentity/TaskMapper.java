@@ -28,4 +28,16 @@ public class TaskMapper {
                 task.getStatus()
         );
     }
+
+
+    public TaskResDto toTaskResDto(Task task) {
+        return new TaskResDto(
+                task.getId(),
+                task.getTitle(),
+                task.getDescription(),
+                task.getDueDate(),
+                task.getPriority(),
+                task.getStatus()
+        );
+    }
 }
