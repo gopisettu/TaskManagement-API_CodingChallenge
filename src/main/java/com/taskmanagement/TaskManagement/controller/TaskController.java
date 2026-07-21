@@ -1,4 +1,28 @@
 package com.taskmanagement.TaskManagement.controller;
 
+import com.taskmanagement.TaskManagement.dto.request.TaskReqDto;
+import com.taskmanagement.TaskManagement.dto.response.TaskResDto;
+import com.taskmanagement.TaskManagement.exception.ResourceNotFoundException;
+import com.taskmanagement.TaskManagement.model.User;
+import com.taskmanagement.TaskManagement.repository.UserRepository;
+import com.taskmanagement.TaskManagement.service.TaskService;
+import lombok.AllArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/task")
+@AllArgsConstructor
 public class TaskController {
+    private final TaskService taskService;
+    @PostMapping("/add-task/{username}")
+    public void addTask(@PathVariable String username, @RequestBody TaskReqDto taskReqDto){
+        taskService.addTask(username,taskReqDto);
+    }
+    @GetMapping("/getAll-task/{username}")
+    public List<TaskResDto> getAllTask(@PathVariable String username,@RequestParam(required = false,defaultValue = "3") Integer page,
+                                   @RequestParam(required = false,defaultValue = "3") Integer size){
+        return taskService.getAllTask(username,page,size);
+    }
 }
